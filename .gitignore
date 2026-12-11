@@ -11,3 +11,11 @@ platforms
 /Videos
 VGMGame/config/config.js
 .env
+
+# Secrets: never commit
+.env.*
+!.env.example
+**/config/config.js
+
+# Build output (deploy zips can contain local secrets)
+*.zip

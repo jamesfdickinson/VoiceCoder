@@ -7,13 +7,16 @@ class App {
     constructor() {
         this.appName = "GameMakerVoice";
         this.version = "1.0.0";
+        const aws_remote_config = { region: process.env.AWS_region || process.env.AWS_REGION || 'us-east-1' };
+        // Only use explicit keys when provided (local dev). In Lambda, leave them
+        // unset so the SDK uses the function's execution role instead.
+        if (process.env.AWS_accessKeyId && process.env.AWS_secretAccessKey) {
+            aws_remote_config.accessKeyId = process.env.AWS_accessKeyId;
+            aws_remote_config.secretAccessKey = process.env.AWS_secretAccessKey;
+        }
         const config = {
             aws_table_name: 'VGM',
-            aws_remote_config: {
-                accessKeyId: process.env.AWS_accessKeyId,
-                secretAccessKey: process.env.AWS_secretAccessKey,
-                region: process.env.AWS_region
-            }
+            aws_remote_config
         };
         this.dataManagerDB = new DataManagerDB(config);
         this.dataManagerWS = new DataManagerWS();

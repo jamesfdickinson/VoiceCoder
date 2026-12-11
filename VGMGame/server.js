@@ -11,13 +11,16 @@ var port = process.env.port || process.env.PORT || 80;
 var version = "1.0.0";
 
 
+const aws_remote_config = { region: process.env.AWS_region || process.env.AWS_REGION || 'us-east-1' };
+// Only use explicit keys when provided; otherwise the SDK falls back to its
+// default credential chain (IAM role, ~/.aws/credentials, etc.).
+if (process.env.AWS_accessKeyId && process.env.AWS_secretAccessKey) {
+    aws_remote_config.accessKeyId = process.env.AWS_accessKeyId;
+    aws_remote_config.secretAccessKey = process.env.AWS_secretAccessKey;
+}
 const config = {
     aws_table_name: 'VGM',
-    aws_remote_config: {
-        accessKeyId: process.env.AWS_accessKeyId,
-        secretAccessKey: process.env.AWS_secretAccessKey,
-        region: process.env.AWS_region
-    }
+    aws_remote_config
 };
 //data manager
 var dataManager = new DataManager(config);
